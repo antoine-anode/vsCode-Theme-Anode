@@ -1,0 +1,12 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="28" fill="#6B54FF"/>
+  <!-- syntax "lines" évoquant du code -->
+  <rect x="30" y="40" width="34" height="9" rx="4.5" fill="#FFF7EF"/>
+  <rect x="70" y="40" width="28" height="9" rx="4.5" fill="#C5DBFF"/>
+  <rect x="42" y="59" width="30" height="9" rx="4.5" fill="#ECF890"/>
+  <rect x="78" y="59" width="20" height="9" rx="4.5" fill="#C7B5F3"/>
+  <rect x="42" y="78" width="22" height="9" rx="4.5" fill="#C5DBFF"/>
+  <rect x="30" y="78" width="8" height="9" rx="4.5" fill="#ECF890"/>
+  <!-- pastille lime : le "peps" de la marque -->
+  <circle cx="94" cy="94" r="9" fill="#ECF890"/>
+</svg>

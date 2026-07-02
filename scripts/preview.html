@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0e0e12;
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .win {
+    width: 1160px;
+    height: 700px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 52px 220px 1fr;
+    grid-template-rows: 34px 1fr 150px 26px;
+    grid-template-areas:
+      "title title title"
+      "activity side editor"
+      "activity side terminal"
+      "status status status";
+    box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .title { grid-area: title; display:flex; align-items:center; gap:8px; padding:0 14px; font-size:12px; }
+  .dot { width:12px; height:12px; border-radius:50%; }
+  .title .name { margin-left:10px; opacity:.8; }
+  .activity { grid-area: activity; display:flex; flex-direction:column; align-items:center; padding-top:12px; gap:18px; }
+  .ai { width:24px; height:24px; border-radius:6px; opacity:.7; }
+  .ai.active { opacity:1; }
+  .side { grid-area: side; padding:12px 8px; font-size:12.5px; }
+  .side .head { font-size:11px; text-transform:uppercase; letter-spacing:.06em; opacity:.6; margin:2px 0 10px 8px; }
+  .row { padding:3px 8px; border-radius:6px; display:flex; gap:7px; }
+  .editor { grid-area: editor; padding:14px 0 0 0; overflow:hidden; }
+  .gutter { display:inline-block; width:38px; text-align:right; padding-right:14px; user-select:none; }
+  pre { font-family: inherit; }
+  .ln { display:block; padding:0 16px; white-space:pre; }
+  .terminal { grid-area: terminal; border-top:1px solid; padding:10px 16px; font-size:12.5px; }
+  .status { grid-area: status; display:flex; align-items:center; gap:16px; padding:0 14px; font-size:11.5px; }
+  .status .sp { margin-left:auto; }
+  .badge { border-radius:999px; padding:1px 8px; font-size:10.5px; font-weight:600; }
+  .label { font-family: ui-sans-serif, system-ui; font-size:13px; color:#8b8c9c; margin:-24px 0 -18px 4px; }
+</style>
+</head>
+<body>
+
+<!-- ───────────── ANODE DARK ───────────── -->
+<div class="label">Anode Dark</div>
+<div class="win" style="background:#1A1B23;color:#FAFAFA;">
+  <div class="title" style="background:#15161E;color:#FAFAFA;">
+    <span class="dot" style="background:#E01E5A"></span>
+    <span class="dot" style="background:#ECB22D"></span>
+    <span class="dot" style="background:#2FB67C"></span>
+    <span class="name">tickets.ts — pulse</span>
+  </div>
+  <div class="activity" style="background:#15161E;">
+    <div class="ai active" style="background:#6B54FF;border-left:2px solid #A895F7;"></div>
+    <div class="ai" style="background:#C7B5F3;"></div>
+    <div class="ai" style="background:#C7B5F3;"></div>
+    <div class="ai" style="background:#C7B5F3;"></div>
+  </div>
+  <div class="side" style="background:#1E1F28;color:#FAFAFACC;">
+    <div class="head">Explorer</div>
+    <div class="row"><span style="color:#C7B5F3">▸</span> src</div>
+    <div class="row" style="background:#6B54FF33;color:#FAFAFA"><span style="color:#ECF890">›</span> tickets.ts</div>
+    <div class="row"><span style="color:#ECB22D">M</span> statuts.ts</div>
+    <div class="row"><span style="color:#2FB67C">U</span> supabase.ts</div>
+    <div class="row" style="opacity:.6">globals.css</div>
+    <div class="row" style="opacity:.6">package.json</div>
+  </div>
+  <div class="editor" style="background:#1A1B23;">
+    <pre><span class="ln" style="background:#FFFFFF08"><span class="gutter" style="color:#A895F7">1</span><span style="color:#6E7085;font-style:italic">// Statut d'équipe = label GitHub `statut:*`</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">2</span><span style="color:#B8A6F9">import</span> <span style="color:#9C9DB0">{</span> <span style="color:#FAFAFA">getGitHub</span> <span style="color:#B8A6F9">}</span> <span style="color:#B8A6F9">from</span> <span style="color:#ECF890">"@/lib/octokit"</span><span style="color:#9C9DB0">;</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">3</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">4</span><span style="color:#ECF890;font-style:italic">@Cache</span><span style="color:#9C9DB0">(</span><span style="color:#ECB22D">900</span><span style="color:#9C9DB0">)</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">5</span><span style="color:#B8A6F9">export</span> <span style="color:#A895F7">async</span> <span style="color:#A895F7">function</span> <span style="color:#C5DBFF">setTeamStatus</span><span style="color:#9C9DB0">(</span><span style="color:#D9D2F0">issue</span><span style="color:#C7B5F3">:</span> <span style="color:#36C5F1">Ticket</span><span style="color:#9C9DB0">,</span> <span style="color:#D9D2F0">key</span><span style="color:#C7B5F3">:</span> <span style="color:#7ED9F5">string</span><span style="color:#9C9DB0">)</span> <span style="color:#9C9DB0">{</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">6</span>  <span style="color:#A895F7">const</span> <span style="color:#FAFAFA">closed</span> <span style="color:#C7B5F3">=</span> <span style="color:#FAFAFA">key</span> <span style="color:#C7B5F3">===</span> <span style="color:#ECF890">"achevé"</span><span style="color:#9C9DB0">;</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">7</span>  <span style="color:#A895F7">const</span> <span style="color:#FAFAFA">gh</span> <span style="color:#C7B5F3">=</span> <span style="color:#A895F7">await</span> <span style="color:#C5DBFF">getGitHub</span><span style="color:#9C9DB0">();</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">8</span>  <span style="color:#A895F7">if</span> <span style="color:#9C9DB0">(</span><span style="color:#F0A555;font-style:italic">this</span><span style="color:#C7B5F3">.</span><span style="color:#C7B5F3">draft</span> <span style="color:#C7B5F3">&&</span> <span style="color:#C7B5F3">!</span><span style="color:#FAFAFA">closed</span><span style="color:#9C9DB0">)</span> <span style="color:#A895F7">return</span> <span style="color:#ECB22D">null</span><span style="color:#9C9DB0">;</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">9</span>  <span style="color:#A895F7">await</span> <span style="color:#FAFAFA">gh</span><span style="color:#C7B5F3">.</span><span style="color:#C5DBFF">issues</span><span style="color:#C7B5F3">.</span><span style="color:#C5DBFF">update</span><span style="color:#9C9DB0">(</span><span style="color:#9C9DB0">{</span> <span style="color:#C7B5F3">state</span><span style="color:#C7B5F3">:</span> <span style="color:#FAFAFA">closed</span> <span style="color:#C7B5F3">?</span> <span style="color:#ECF890">"closed"</span> <span style="color:#C7B5F3">:</span> <span style="color:#ECF890">"open"</span> <span style="color:#9C9DB0">}</span><span style="color:#9C9DB0">);</span></span><span class="ln"><span class="gutter" style="color:#4C4D5E">10</span><span style="color:#9C9DB0">}</span></span></pre>
+  </div>
+  <div class="terminal" style="background:#1A1B23;border-color:#FFFFFF0F;">
+    <div><span style="color:#A895F7">➜</span> <span style="color:#C5DBFF">pulse</span> <span style="color:#2FB67C">git:(</span><span style="color:#E01E5A">main</span><span style="color:#2FB67C">)</span> pnpm build</div>
+    <div><span style="color:#ECF890">✓</span> <span style="color:#FAFAFA">Compiled successfully</span> <span style="color:#6E7085">in 4.2s</span></div>
+    <div><span style="color:#36C5F1">ℹ</span> <span style="color:#ECB22D">warning</span> <span style="color:#FAFAFA">3 lint hints</span> · <span style="color:#E01E5A">0 errors</span></div>
+  </div>
+  <div class="status" style="background:#6B54FF;color:#FFF7EF;">
+    <span>⎇ main</span><span>✓ 0 ✗ 0</span><span>Anode Dark</span>
+    <span class="sp"></span><span>TypeScript</span><span>UTF-8</span><span>Ln 8, Col 24</span>
+  </div>
+</div>
+
+<!-- ───────────── ANODE LIGHT ───────────── -->
+<div class="label" style="color:#8b8c9c;">Anode Light</div>
+<div class="win" style="background:#FAFAFA;color:#1A1B23;">
+  <div class="title" style="background:#F1F1F3;color:#1A1B23;">
+    <span class="dot" style="background:#C21850"></span>
+    <span class="dot" style="background:#B07E1A"></span>
+    <span class="dot" style="background:#1E9A67"></span>
+    <span class="name">tickets.ts — pulse</span>
+  </div>
+  <div class="activity" style="background:#FFFFFF;border-right:1px solid #0000000D;">
+    <div class="ai active" style="background:#6B54FF;border-left:2px solid #6B54FF;"></div>
+    <div class="ai" style="background:#6B54FF;opacity:.35;"></div>
+    <div class="ai" style="background:#6B54FF;opacity:.35;"></div>
+    <div class="ai" style="background:#6B54FF;opacity:.35;"></div>
+  </div>
+  <div class="side" style="background:#FFFFFF;color:#1A1B23CC;">
+    <div class="head" style="opacity:.55">Explorer</div>
+    <div class="row"><span style="color:#5040CC">▸</span> src</div>
+    <div class="row" style="background:#6B54FF26;color:#1A1B23"><span style="color:#5040CC">›</span> tickets.ts</div>
+    <div class="row"><span style="color:#B07E1A">M</span> statuts.ts</div>
+    <div class="row"><span style="color:#1E9A67">U</span> supabase.ts</div>
+    <div class="row" style="opacity:.55">globals.css</div>
+    <div class="row" style="opacity:.55">package.json</div>
+  </div>
+  <div class="editor" style="background:#FAFAFA;">
+    <pre><span class="ln" style="background:#6B54FF0D"><span class="gutter" style="color:#6B54FF">1</span><span style="color:#8A8B99;font-style:italic">// Statut d'équipe = label GitHub `statut:*`</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">2</span><span style="color:#5A44EE">import</span> <span style="color:#6A6B7A">{</span> <span style="color:#1A1B23">getGitHub</span> <span style="color:#5A44EE">}</span> <span style="color:#5A44EE">from</span> <span style="color:#167A54">"@/lib/octokit"</span><span style="color:#6A6B7A">;</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">3</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">4</span><span style="color:#8A6200;font-style:italic">@Cache</span><span style="color:#6A6B7A">(</span><span style="color:#9A6400">900</span><span style="color:#6A6B7A">)</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">5</span><span style="color:#5A44EE">export</span> <span style="color:#6B54FF">async</span> <span style="color:#6B54FF">function</span> <span style="color:#2F6FB8">setTeamStatus</span><span style="color:#6A6B7A">(</span><span style="color:#3A2E6E">issue</span><span style="color:#7A45C7">:</span> <span style="color:#0E7CA8">Ticket</span><span style="color:#6A6B7A">,</span> <span style="color:#3A2E6E">key</span><span style="color:#7A45C7">:</span> <span style="color:#1596C7">string</span><span style="color:#6A6B7A">)</span> <span style="color:#6A6B7A">{</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">6</span>  <span style="color:#6B54FF">const</span> <span style="color:#1A1B23">closed</span> <span style="color:#7A45C7">=</span> <span style="color:#1A1B23">key</span> <span style="color:#7A45C7">===</span> <span style="color:#167A54">"achevé"</span><span style="color:#6A6B7A">;</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">7</span>  <span style="color:#6B54FF">const</span> <span style="color:#1A1B23">gh</span> <span style="color:#7A45C7">=</span> <span style="color:#6B54FF">await</span> <span style="color:#2F6FB8">getGitHub</span><span style="color:#6A6B7A">();</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">8</span>  <span style="color:#6B54FF">if</span> <span style="color:#6A6B7A">(</span><span style="color:#B85C00;font-style:italic">this</span><span style="color:#7A45C7">.</span><span style="color:#6B4FD6">draft</span> <span style="color:#7A45C7">&&</span> <span style="color:#7A45C7">!</span><span style="color:#1A1B23">closed</span><span style="color:#6A6B7A">)</span> <span style="color:#6B54FF">return</span> <span style="color:#9A6400">null</span><span style="color:#6A6B7A">;</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">9</span>  <span style="color:#6B54FF">await</span> <span style="color:#1A1B23">gh</span><span style="color:#7A45C7">.</span><span style="color:#2F6FB8">issues</span><span style="color:#7A45C7">.</span><span style="color:#2F6FB8">update</span><span style="color:#6A6B7A">(</span><span style="color:#6A6B7A">{</span> <span style="color:#6B4FD6">state</span><span style="color:#7A45C7">:</span> <span style="color:#1A1B23">closed</span> <span style="color:#7A45C7">?</span> <span style="color:#167A54">"closed"</span> <span style="color:#7A45C7">:</span> <span style="color:#167A54">"open"</span> <span style="color:#6A6B7A">}</span><span style="color:#6A6B7A">);</span></span><span class="ln"><span class="gutter" style="color:#B4B5C2">10</span><span style="color:#6A6B7A">}</span></span></pre>
+  </div>
+  <div class="terminal" style="background:#FFFFFF;border-color:#0000000F;">
+    <div><span style="color:#6B54FF">➜</span> <span style="color:#2F6FB8">pulse</span> <span style="color:#1E9A67">git:(</span><span style="color:#C21850">main</span><span style="color:#1E9A67">)</span> pnpm build</div>
+    <div><span style="color:#1E9A67">✓</span> <span style="color:#1A1B23">Compiled successfully</span> <span style="color:#8A8B99">in 4.2s</span></div>
+    <div><span style="color:#0E7CA8">ℹ</span> <span style="color:#B07E1A">warning</span> <span style="color:#1A1B23">3 lint hints</span> · <span style="color:#C21850">0 errors</span></div>
+  </div>
+  <div class="status" style="background:#6B54FF;color:#FFF7EF;">
+    <span>⎇ main</span><span>✓ 0 ✗ 0</span><span>Anode Light</span>
+    <span class="sp"></span><span>TypeScript</span><span>UTF-8</span><span>Ln 8, Col 24</span>
+  </div>
+</div>
+
+</body>
+</html>

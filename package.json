@@ -1,0 +1,46 @@
+{
+  "name": "anode-theme",
+  "displayName": "Anode",
+  "description": "Thème VS Code à la charte graphique d'Anode — violet #6B54FF, manilla #ECF890, sombre #1A1B23. Versions Dark, Light et Dark Fort Contraste.",
+  "version": "0.1.0",
+  "publisher": "anode",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1A1B23",
+    "theme": "dark"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "anode",
+    "purple",
+    "violet",
+    "theme",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Anode Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/anode-dark-color-theme.json"
+      },
+      {
+        "label": "Anode Dark (Fort Contraste)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/anode-dark-hc-color-theme.json"
+      },
+      {
+        "label": "Anode Light",
+        "uiTheme": "vs",
+        "path": "./themes/anode-light-color-theme.json"
+      }
+    ]
+  }
+}
